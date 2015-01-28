@@ -29,7 +29,7 @@ Instead of hard-coding the **url**, the **solr-spring.xml** is modified to use a
 	</bean>
 }}}
 
-If property com.liferay.portal.solr.server.url is not defined in portal-ext.properties, the following error should be expected:
+If property **com.liferay.portal.solr.server.url** is not defined in **portal-ext.properties**, the following error should be expected:
 {{{
 Caused by: org.springframework.beans.factory.BeanDefinitionStoreException: Invalid bean definition with name 'com.liferay.portal.search.solr.server.BasicAuthSolrServer' defined in ServletContext resource [/WEB-INF/classes/META-INF/solr-spring.xml]: Could not resolve placeholder 'com.liferay.portal.solr.server.url'
 }}}
