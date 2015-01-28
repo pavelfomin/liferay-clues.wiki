@@ -1,5 +1,7 @@
 Instead of hard-coding the **url**, the **solr-spring.xml** can be modified to use a property from **portal-ext.properties**. If the spring configuration must be modified anyway it might as well be enhanced in an environment independent way so the plugin is modified only once and the **solr url** is controlled via **portal-ext.properties** in different environments.
 
+Just add the schema definition for context, use //context:property-placeholder// to read properties from //portal-ext.properties// and then specify the property for the //url//:
+
 {{{
 <?xml version="1.0"?>
 
