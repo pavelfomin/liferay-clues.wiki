@@ -1,0 +1,14 @@
+If you deployed the //Liferay// as your public web site and want to protect it from the malicious modifications from outside of your firewall then you probably want to disable the login functionality by removing the login portlet from all of your public pages and setting the following properties as well to disable the auto-login:
+{{{
+auth.login.url=/
+default.landing.page.path=/
+}}}
+You could then create a specific public page with a login portlet on it (i.e. //myliferaylogin//) and block the access to that page from the outside. 
+For addition security, you might consider blocking //api//, //xmlrpc// and //webdav// that can be used to modify the content of the Liferay remotely.
+The URI list to block from outside:
+* /api
+* /webdav
+* /xmlrpc
+* /myliferaylogin
+
+The assumption is, of course, that you don't need to manage the web site content from outside of your firewall.
