@@ -2,6 +2,7 @@ If you deployed the //Liferay// as your public web site and want to protect it f
 {{{
 auth.login.url=/
 default.landing.page.path=/
+session.timeout.warning=0
 }}}
 You could then create a specific public page with a login portlet on it (i.e. //myliferaylogin//) and block the access to that page from the outside. 
 For addition security, you might consider blocking //api//, //xmlrpc// and //webdav// that can be used to modify the content of the Liferay remotely.
@@ -12,3 +13,12 @@ The URI list to block from outside:
 * /myliferaylogin
 
 The assumption is, of course, that you don't need to manage the web site content from outside of your firewall.
+
+By default, Liferay adds the //Liferay-Portal// response header:
+{{{
+Liferay-Portal:Liferay Portal Enterprise Edition 6.2.10 EE GA1 (Newton / Build 6210 / November 1, 2013)
+}}}
+This behavior is controlled by [[http.header.version.verbosity|https://github.com/liferay/liferay-portal/blob/master/portal-impl/src/portal.properties#L6661]] parameter. The documentation lists two values //full// and //partial//. However, if [[ReleaseInfo.getName()|https://github.com/liferay/liferay-portal/blob/master/portal-impl/src/com/liferay/portal/servlet/MainServlet.java#L1302]] is used as the value of the //http.header.version.verbosity// property then HTTP header is omitted completely:
+{{{
+http.header.version.verbosity = Liferay Portal Enterprise Edition
+}}}
